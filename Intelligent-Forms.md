@@ -1,4 +1,4 @@
-### baisc idea/motivation:
+### basic idea/motivation:
 "_Wikidata could be a lot smarter than it is right now e.g. by suggesting fields__
 _to fill and probable values._
 
@@ -53,8 +53,8 @@ Once classifiers as described in 1) are identified, classifier/value combination
 
 Algorithms:
   
-  * ...
-
+  * Nilesh's idea
+  * Ziawasch Abedjan, Felix Naumann. Improving RDF Data Through Association Rule Mining.  http://link.springer.com/article/10.1007%2Fs13222-013-0126-x
 
 
 
