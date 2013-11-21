@@ -49,6 +49,8 @@ Once classifiers as described in 1) are identified, classifier/value combination
 
 ![](media/pictures/ContextSuggester.png)
 
+...
+
 ### more detailed ideas regarding implementation:
 
 Algorithms:
