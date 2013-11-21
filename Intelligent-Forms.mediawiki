@@ -48,16 +48,17 @@ Once classifiers as described in 1) are identified, classifier/value combination
 
 === architecture/implementation ===
 
-![](media/pictures/ContextSuggester.png)
+[[media/pictures/ContextSuggester.png| architecture]]
+
 There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for a entity or a certain set of attributes plus values. 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
 === more detailed ideas regarding implementation:===
 
-===Algorithms:===
-  
-  * Nilesh's idea
-  * Ziawasch Abedjan, Felix Naumann. Improving RDF Data Through Association Rule Mining.  http://link.springer.com/article/10.1007%2Fs13222-013-0126-x
+=== Algorithm ===
+*Nilesh's idea
+*Ziawasch Abedjan, Felix Naumann '' [http://link.springer.com/article/10.1007%2Fs13222-013-0126-x Improving RDF Data Through Association Rule Mining]''  
+
 
 
 
