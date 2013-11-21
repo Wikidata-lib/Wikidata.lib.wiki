@@ -38,9 +38,9 @@ The table can be precomputed and only needs to be updated from time to time (upd
 b) The next step for suggesting new properties for an item based on its preexisting properties is to create a ranking including every property, which is not already used to describe the item on hand.
 This can be done using the information that is stored in the table. An intuitiv algorithm for ranking a certain property p could look like tihs:
 
- * look up the probability for all combinations that involve p being used in connection with one of the preexisting properties 
+* look up the probability for all combinations that involve p being used in connection with one of the preexisting properties 
 
- * compute the arithmetic mean of all the probabilities and use it for the ranking.
+* compute the arithmetic mean of all the probabilities and use it for the ranking.
 
 As the last step the highest ranking properties should be suggested as additional attributes for the item on hand
 
