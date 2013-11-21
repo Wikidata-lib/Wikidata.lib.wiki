@@ -45,7 +45,7 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
-### architecture
+### architecture/implementation
 
 ![](media/pictures/ContextSuggester.png)
 
