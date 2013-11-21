@@ -1,20 +1,20 @@
 ===basic idea/motivation:===
 
-"_Wikidata_ could be a lot smarter than it is right now e.g. by suggesting fields__
-_to fill and probable values._
+''Wikidata could be a lot smarter than it is right now e.g. by suggesting fields
+to fill and probable values.''
 
-_For example: when an editor edits an item about a person that is still missing_
-_the date of birth, this should be suggested as a possible property. Or when the_
-_editor is entering the sex of the person, Wikidata should be smart and suggest_
-_the ones that are used most for these properties first. Think of it as_
-_something very similar to the famous 'people who bought x also bought y'_
-_systems._" (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555
+''For example: when an editor edits an item about a person that is still missing''
+''the date of birth, this should be suggested as a possible property. Or when the''
+''editor is entering the sex of the person, Wikidata should be smart and suggest''
+''the ones that are used most for these properties first. Think of it as''
+''something very similar to the famous  'people who bought x also bought y' ''
+''systems." (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555 ''
 
 === assumptions/reflections: ===
 
 There are two major use cases when it comes to suggesting properties:
 
-**1) Suggesting generally helpful properties for a newly created item**
+==== 1) Suggesting generally helpful properties for a newly created item====
 
 Even though an official ontology for the items in wikidata does not exist, there are still "classifying" properties/classifiers (e.g InstanceOf, SubclassOf, memberOf etc.). The values of those properties are classes. Items that belong to the same class often by nature have a lot in common. This makes knowing an item's classifiers combined with their concrete values very useful for suggesting properties.
 Therefore a selection of widely used/important classifiers could be suggested as initial properties to a users that wants to create a new item. The idea is that after the property value was filled in, the user can profit from the derived suggestions during further editing.
@@ -25,7 +25,7 @@ Due to the fact that there are no predefined/fixed classifiers the first step is
 Comming from a different angle one could also use the fact that the sole information that an item has a certain classifier (not considering its value) is in most cases not very valuable for finding patterns/suggesting properties
 * Frequentliy used classifiers are more relevant for the described use case, because they are more likely to be an useful suggestion for a new item
 
-**2) Suggesting properties for an item based on its preexisting properties**
+==== 2) Suggesting properties for an item based on its preexisting properties====
 
 Two major steps are necessary in order to be able to do 2):
 
@@ -46,13 +46,13 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
-### architecture/implementation
+=== architecture/implementation ===
 
 ![](media/pictures/ContextSuggester.png)
 There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for a entity or a certain set of attributes plus values. 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
-### more detailed ideas regarding implementation:
+=== more detailed ideas regarding implementation:===
 
 ===Algorithms:===
   
