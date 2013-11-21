@@ -48,8 +48,8 @@ Once classifiers as described in 1) are identified, classifier/value combination
 ### architecture/implementation
 
 ![](media/pictures/ContextSuggester.png)
-
-...
+There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for a entity or a certain set of attributes plus values. 
+This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
 ### more detailed ideas regarding implementation:
 
