@@ -50,7 +50,7 @@
 * performance is very important
 ** dependence on external services is poor
 ** call must not block by external services
-** use the [http://en.wikipedia.org/wiki/Help:Job_queue| Job queue]
+** use the [http://en.wikipedia.org/wiki/Help:Job_queue Job queue]
 
 === Access to Wikidata Labs ===
 * apply formally
