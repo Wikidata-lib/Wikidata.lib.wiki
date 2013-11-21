@@ -1,5 +1,6 @@
-### basic idea/motivation:
-"_Wikidata could be a lot smarter than it is right now e.g. by suggesting fields__
+===basic idea/motivation:===
+
+"_Wikidata_ could be a lot smarter than it is right now e.g. by suggesting fields__
 _to fill and probable values._
 
 _For example: when an editor edits an item about a person that is still missing_
@@ -9,7 +10,7 @@ _the ones that are used most for these properties first. Think of it as_
 _something very similar to the famous 'people who bought x also bought y'_
 _systems._" (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555
 
-### assumptions/reflections:
+=== assumptions/reflections: ===
 
 There are two major use cases when it comes to suggesting properties:
 
@@ -53,7 +54,7 @@ This interface may be used at different places. E.g. for adding attribute sugges
 
 ### more detailed ideas regarding implementation:
 
-Algorithms:
+===Algorithms:===
   
   * Nilesh's idea
   * Ziawasch Abedjan, Felix Naumann. Improving RDF Data Through Association Rule Mining.  http://link.springer.com/article/10.1007%2Fs13222-013-0126-x
