@@ -14,4 +14,4 @@ Bottom row: Sebastian Brückner, Virginia Weidhaas
 
 ### Current projects
 * [Intelligent Forms](https://github.com/Wikidata-lib/Wikidata.lib/wiki/Intelligent-Forms)
-* [PubSubHubBup Component](https://github.com/Wikidata-lib/Wikidata.lib/wiki/PubSubHubbub)
+* [PubSubHubbub Component](https://github.com/Wikidata-lib/Wikidata.lib/wiki/PubSubHubbub)
