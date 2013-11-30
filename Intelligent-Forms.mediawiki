@@ -61,7 +61,7 @@ It is essential to define on what data a suggester-engine is basing its suggesti
 
 ===== Feature CSV =====
 '''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, the file consists of two columns: |subject| and |feature|. For suggesting properties based on existing properties, that would mean |itemid| |propertyid| (for suggesting products to customers, like on amazon, it would correspond to |customer| |product|).
-For some use cases like suggesting values/finding classifiers ([[classifiers]]) it might also be useful to have additional columns for storing the value and type of a property. 
+For some use cases like suggesting values/finding classifiers ([[#classifiers]]) it might also be useful to have additional columns for storing the value and type of a property. 
 
 ===== Data Analyzer ===== 
 '''(data analyzer)''' generates the dataset for use by the suggester (either into files to be loaded into a database, or directly into the database). It would calculate the correlations between features, apply filtering, perhaps clustering, etc. Ideally, this does not know anything about the concrete use case (wikidata), but would be generic.
