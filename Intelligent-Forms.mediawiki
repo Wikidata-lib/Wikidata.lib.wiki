@@ -67,7 +67,7 @@ For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-ge
 '''(data analyzer)''' generates the information used by the suggester (the data could either be stored into files to be loaded into a database, or directly into the database). This includes finding correlations between features by counting co-occurences of properties and possibly property/value pairs as well as computing their usage frequencies. Filtering and perhaps clustering could also well be integral parts in this process.
 
 ===== Suggester Data =====
-'''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The goal is to structure and index the data in such a way that the suggester engine can generate suggestions in under a second.
+'''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The goal is to structure and index the data in such a way that the suggester engine can generate suggestions instantly.
 
 ===== Suggester Engine =====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
