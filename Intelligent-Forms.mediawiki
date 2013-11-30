@@ -1,11 +1,11 @@
-===basic idea/motivation:===
+===Basic Idea/Motivation:===
 
 ''Wikidata could be a lot smarter than it is right now e.g. by suggesting fields
 to fill and probable values.''
 
 ''For example: when an editor edits an item about a person that is still missing the date of birth, this should be suggested as a possible property. Or when the editor is entering the sex of the person, Wikidata should be smart and suggest the ones that are used most for these properties first. Think of it as something very similar to the famous  'people who bought x also bought y' systems." (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555 ''
 
-=== assumptions/reflections: ===
+=== Assumptions/Reflections: ===
 
 There are two major use cases when it comes to suggesting properties:
 
@@ -39,7 +39,7 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
-=== architecture/implementation ===
+=== Architecture/Implementation ===
 
 [[media/pictures/ContextSuggester.png| architecture]]
 [[media/pictures/SuggesterMethods.png| architecture]]
@@ -47,7 +47,7 @@ Once classifiers as described in 1) are identified, classifier/value combination
 There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for an entity or a certain set of attributes plus values. 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
-==== dataflow ====
+==== Dataflow ====
 
 It is essential to define for each individual suggester-engine on what data its suggestions are based and how it can access this data/how the data is generated - for the SimplePHPSuggester we have the following approach in mind:
 
@@ -56,33 +56,33 @@ It is essential to define for each individual suggester-engine on what data its 
 ===== XML or JSON dump =====
 '''|XML or JSON dump|''' is a dump of the full entity data of all entities, provided as a compressed file. The XML also wraps JSON, but that "internal" JSON should be avoided as soon as "real" JSON dumps are available.
 
-===== dump parser =====
+===== Dump Parser =====
 '''(dump parser)''' is a script that reads the dump and extracts the information("features") needed by the data analyzer, and outputs them to a CSV file (which can then be loaded into MySQL, or processed with Hadoop, or whatever).
 
-===== feature CSV =====
+===== Feature CSV =====
 '''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, this has two columns: <subject> and <feature>. For suggesting properties based on existing properties, that would mean <itemid> <propertyid> (for suggesting products to customers, like on amazon, it would be <customer> <product>).
 If we want to also consider the values of properties, this could still be done with two columns, by considering the property/value pair a single feature: <itemid> <propertyid>:<value>. This might be useful in cases where the values are references to data items - if the values are numbers, geo-coordinates, etc, this is probably not very useful.
 
-===== data analyzer ===== 
+===== Data Analyzer ===== 
 '''(data analyzer)''' generates the dataset for use by the suggester (either into files to be loaded into a database, or directly into the database). It would calculate the correlations between features, apply filtering, perhaps clustering, etc. Ideally, this does not know anything about the concrete use case (wikidata), but would be generic.
 
-===== suggester data =====
+===== Suggester Data =====
 '''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The information should be structured and indexed in such a way that the suggester engine can generate suggestions in under a second. I suppose it would essentially represents a (sparse) adjacency matrix of the features (i.e. the properties or, in some cases, property/value pairs). It may also include a list of properties and their usage frequency, for weighing.
 
-===== suggester engine =====
+===== Suggester Engine =====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
 knows how the data is structured, and how it should be interpreted. It's written
 in PHP and is called directly from (or is part of) a MediaWiki extension. It
 would be nice though to keep the dependencies on MediaWiki small, so it could be
 re-used elsewhere.
 
-=== more detailed ideas regarding implementation:===
+=== Detailed Ideas regarding Implementation:===
 
-==== Algorithm ====
+==== Algorithms ====
 *Nilesh's idea
 *Ziawasch Abedjan, Felix Naumann '' [http://link.springer.com/article/10.1007%2Fs13222-013-0126-x Improving RDF Data Through Association Rule Mining]''  
 
-=== Ideas for evaluating suggestions ===
+=== Ideas for evaluating Suggestions ===
 It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
 
 
