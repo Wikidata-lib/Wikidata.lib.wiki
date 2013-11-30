@@ -44,8 +44,14 @@ Once classifiers as described in 1) are identified, classifier/value combination
 [[media/pictures/ContextSuggester.png| architecture]]
 [[media/pictures/SuggesterMethods.png| architecture]]
 
-There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for a entity or a certain set of attributes plus values. 
+There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for an entity or a certain set of attributes plus values. 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
+
+It is important to define for each individual suggester-engine on what data its suggestions are based and how it can access this data/how the data is generated - for the SimplePHPSuggester we have the following approach in mind:
+
+==== Ideas for evaluating suggestions ====
+It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
+
 
 === more detailed ideas regarding implementation:===
 
