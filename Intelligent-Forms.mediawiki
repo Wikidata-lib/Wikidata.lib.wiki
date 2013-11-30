@@ -76,14 +76,17 @@ in PHP and is called directly from (or is part of) a MediaWiki extension. It
 would be nice though to keep the dependencies on MediaWiki small, so it could be
 re-used elsewhere.
 
-===== Ideas for evaluating suggestions =====
-It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
-
 === more detailed ideas regarding implementation:===
 
-=== Algorithm ===
+==== Algorithm ====
 *Nilesh's idea
 *Ziawasch Abedjan, Felix Naumann '' [http://link.springer.com/article/10.1007%2Fs13222-013-0126-x Improving RDF Data Through Association Rule Mining]''  
+
+=== Ideas for evaluating suggestions ===
+It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
+
+
+
 
 
 
