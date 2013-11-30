@@ -54,7 +54,7 @@ It is essential to define for each individual suggester-engine on what data its 
 ==== XML or JSON dump ====
 '''|XML or JSON dump|''' is a dump of the full entity data of all entities, provided as a compressed file. The XML also wraps JSON, but that "internal" JSON should be avoided as soon as "real" JSON dumps are available.
 
-==== dump parser ====
+===== dump parser =====
 '''(dump parser)''' is a script that reads the dump and extracts the information("features") needed by the data analyzer, and outputs them to a CSV file (which can then be loaded into MySQL, or processed with Hadoop, or whatever).
 
 ==== feature CSV ====
