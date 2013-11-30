@@ -81,7 +81,10 @@ in PHP and is called directly from (or is part of) a MediaWiki extension.
 *Ziawasch Abedjan, Felix Naumann '' [http://link.springer.com/article/10.1007%2Fs13222-013-0126-x Improving RDF Data Through Association Rule Mining]''  
 
 === Ideas for evaluating Suggestions ===
-It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
+It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines. One promising approach is outlined below:
+
+First we need to randomly select a testset of entities. Then for every entity we divide the existing property (snaks) into two parts. One part is taken as input for the suggester-engine that is being tested. The second part is matched against the output predictions/suggestions. When a suggestion can be matched the prediction was obviously correct. If it has no match however the case is more complicated, because it could of course still be a good/correct suggestion even though the suggested property does not already exist for the entity on hand. In those cases outside information could be taken into account and/or manual evalution could be done for a sample of those suggestion (unfortunately this would be more or less subjective). In later stages user feedback could also be used systematically for evaluating as well as improving suggestions.
+
 
 
 
