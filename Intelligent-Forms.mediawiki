@@ -55,50 +55,24 @@ It is essential to define for each individual suggester-engine on what data its 
 '''|XML or JSON dump|''' is a dump of the full entity data of all entities, provided as a compressed file. The XML also wraps JSON, but that "internal" JSON should be avoided as soon as "real" JSON dumps are available.
 
 ==== dump parser ====
-'''(dump parser)''' is a script that reads the dump and extracts the information
-("features") needed by the data analyzer, and outputs them to a CSV file (which
-can then be loaded into MySQL, or processed with Hadoop, or whatever).
+'''(dump parser)''' is a script that reads the dump and extracts the information("features") needed by the data analyzer, and outputs them to a CSV file (which can then be loaded into MySQL, or processed with Hadoop, or whatever).
 
-* [feature CSV] is a CSV file containing the features needed by the data
-analyzer. In the most basic form, this has two columns: <subject> and <feature>.
-For suggesting properties based on existing properties, that would mean <itemid>
-<propertyid> (for suggesting products to customers, like on amazon, it would be
-<customer> <product>).
+==== feature CSV ====
+'''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, this has two columns: <subject> and <feature>. For suggesting properties based on existing properties, that would mean <itemid> <propertyid> (for suggesting products to customers, like on amazon, it would be <customer> <product>).
+If we want to also consider the values of properties, this could still be done with two columns, by considering the property/value pair a single feature: <itemid> <propertyid>:<value>. This might be useful in cases where the values are references to data items - if the values are numbers, geo-coordinates, etc, this is probably not very useful.
 
-If we want to also consider the values of properties, this could still be done
-with two columns, by considering the property/value pair a single feature:
-<itemid> <propertyid>:<value>. This might be useful in cases where the values
-are references to data items - if the values are numbers, geo-coordinates, etc,
-this is probably not very useful.
+==== data analyzer ==== 
+'''(data analyzer)''' generates the dataset for use by the suggester (either into files to be loaded into a database, or directly into the database). It would calculate the correlations between features, apply filtering, perhaps clustering, etc. Ideally, this does not know anything about the concrete use case (wikidata), but would be generic.
 
-* (data analyzer) generates the dataset for use by the suggester (either into
-files to be loaded into a database, or directly into the database). It would
-calculate the correlations between features, apply filtering, perhaps
-clustering, etc. Ideally, this does not know anything about the concrete use
-case (wikidata), but would be generic.
+==== suggester data ====
+'''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The information should be structured and indexed in such a way that the suggester engine can generate suggestions in under a second. I suppose it would essentially represents a (sparse) adjacency matrix of the features (i.e. the properties or, in some cases, property/value pairs). It may also include a list of properties and their usage frequency, for weighing.
 
-* [suggester data] is the information used by the suggester engine. It resides
-in a database that can be accessed from the application servers. The information
-should be structured and indexed in such a way that the suggester engine can
-generate suggestions in under a second. I suppose it would essentially
-represents a (sparse) adjacency matrix of the features (i.e. the properties or,
-in some cases, property/value pairs). It may also include a list of properties
-and their usage frequency, for weighing.
-
-* (suggester engine) generates suggestions based on the provided data set. It
+==== suggester engine ====
+'''(suggester engine)''' generates suggestions based on the provided data set. It
 knows how the data is structured, and how it should be interpreted. It's written
 in PHP and is called directly from (or is part of) a MediaWiki extension. It
 would be nice though to keep the dependencies on MediaWiki small, so it could be
 re-used elsewhere.
-
-* (suggester API) is a MediaWiki API module provided by a MediaWiki extension.
-It takes a request for suggestions (e.g. a set of properties already used on an
-item) and would then generate a ranked list of suggestions of properties to add
-(for other suggester use cases, create separate API modules). The API module
-itself should just handle request parameters, call the suggester engine, and
-then send the result back in an appropriate form. It should not contain any
-"business logic).
-
 
 === Ideas for evaluating suggestions ===
 It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
