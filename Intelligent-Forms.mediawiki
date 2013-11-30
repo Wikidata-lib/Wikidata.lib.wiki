@@ -60,8 +60,8 @@ It is essential to define on what data a suggester-engine is basing its suggesti
 '''(dump parser)''' is a script that reads the dump and extracts the information("features") needed by the data analyzer, and outputs them to a CSV file (which can then be loaded into MySQL, or processed with Hadoop, or whatever).
 
 ===== Feature CSV =====
-'''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, this has two columns: <subject> and <feature>. For suggesting properties based on existing properties, that would mean <itemid> <propertyid> (for suggesting products to customers, like on amazon, it would be <customer> <product>).
-If we want to also consider the values of properties, this could still be done with two columns, by considering the property/value pair a single feature: <itemid> <propertyid>:<value>. This might be useful in cases where the values are references to data items - if the values are numbers, geo-coordinates, etc, this is probably not very useful.
+'''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, the file consists of two columns: |subject| and |feature|. For suggesting properties based on existing properties, that would mean |itemid| |propertyid| (for suggesting products to customers, like on amazon, it would correspond to |customer| |product|).
+For some use cases like suggesting values/finding classifiers ([[#See also|different text]]) it might also be useful to have additional columns for storing the value and type of a property. 
 
 ===== Data Analyzer ===== 
 '''(data analyzer)''' generates the dataset for use by the suggester (either into files to be loaded into a database, or directly into the database). It would calculate the correlations between features, apply filtering, perhaps clustering, etc. Ideally, this does not know anything about the concrete use case (wikidata), but would be generic.
