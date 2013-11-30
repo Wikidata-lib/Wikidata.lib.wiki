@@ -71,7 +71,7 @@ For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-ge
 
 ===== Suggester Engine =====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
-knows how the data is structured, and how it should be interpreted. It's written
+has information about how the data is structured, and how it should be interpreted. It's written
 in PHP and is called directly from (or is part of) a MediaWiki extension. 
 
 === Detailed Ideas regarding Implementation:===
