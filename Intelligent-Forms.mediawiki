@@ -49,7 +49,7 @@ This interface may be used at different places. E.g. for adding attribute sugges
 
 It is essential to define for each individual suggester-engine on what data its suggestions are based and how it can access this data/how the data is generated - for the SimplePHPSuggester we have the following approach in mind:
 
-[XML or JSON dump] -> (dump parser) -> [feature CSV] -> (data analyzer) -> [suggester data] -> (suggester engine)
+|XML or JSON dump| -> (dump parser) -> |feature CSV| -> (data analyzer) -> |suggester data| -> (suggester engine)
 
 === Ideas for evaluating suggestions ===
 It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines:
