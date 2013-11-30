@@ -61,20 +61,18 @@ It is essential to define on what data a suggester-engine is basing its suggesti
 
 ===== Feature CSV =====
 '''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, the file consists of two columns: |subject| and |feature|. For suggesting properties based on existing properties, that would mean |itemid| |propertyid| (for suggesting products to customers, like on amazon, it would correspond to |customer| |product|).
-For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]])or suggesting values it might also be useful to have additional columns for storing the value and type of a property. 
+For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]]) or suggesting values it might also be useful to have additional columns for storing the value and type of a property. 
 
 ===== Data Analyzer ===== 
-'''(data analyzer)''' generates the dataset for use by the suggester (either into files to be loaded into a database, or directly into the database). It would calculate the correlations between features, apply filtering, perhaps clustering, etc. Ideally, this does not know anything about the concrete use case (wikidata), but would be generic.
+'''(data analyzer)''' generates the information used by the suggester (the data could either be stored into files to be loaded into a database, or directly into the database). This includes finding correlations between features by counting co-occurences of properties and possibly property/value pairs as well as computing their usage frequencies. Filtering and perhaps clustering could also well be integral parts in this process.
 
 ===== Suggester Data =====
-'''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The information should be structured and indexed in such a way that the suggester engine can generate suggestions in under a second. I suppose it would essentially represents a (sparse) adjacency matrix of the features (i.e. the properties or, in some cases, property/value pairs). It may also include a list of properties and their usage frequency, for weighing.
+'''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The goal is to structure and index the data in such a way that the suggester engine can generate suggestions in under a second.
 
 ===== Suggester Engine =====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
 knows how the data is structured, and how it should be interpreted. It's written
-in PHP and is called directly from (or is part of) a MediaWiki extension. It
-would be nice though to keep the dependencies on MediaWiki small, so it could be
-re-used elsewhere.
+in PHP and is called directly from (or is part of) a MediaWiki extension. 
 
 === Detailed Ideas regarding Implementation:===
 
