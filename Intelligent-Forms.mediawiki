@@ -1,4 +1,4 @@
-===Basic Idea/Motivation:===
+==Basic Idea/Motivation:==
 
 ''Wikidata could be a lot smarter than it is right now e.g. by suggesting fields
 to fill and probable values.''
