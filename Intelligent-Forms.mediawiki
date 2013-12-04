@@ -78,7 +78,7 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 '''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
 ===== Example Usages =====
-So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could use the following query ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]] for further information on this use case):
+So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could make use of the following query ([[Intelligent-Forms#2-suggesting-properties-for-an-item-based-on-its-preexisting-properties|see here]] for further information on this use case):
 
 SELECT pid2, sum(correlation) AS cor <br>
 FROM wbPropertyPairs <br> 
@@ -88,7 +88,7 @@ HAVING sum(correlation) > T <br>
 ORDER BY cor DESC <br> 
 LIMIT X <br>
 
-A simple algorithm to find classifying properties could look as follows ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]] for further information on this use case):
+A simple algorithm for finding classifying properties could use the query below ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]] for further information on this use case):
 
 SELECT pid, count 
 FROM wbProperties
