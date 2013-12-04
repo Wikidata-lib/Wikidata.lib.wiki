@@ -78,12 +78,11 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 '''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
 ===== Example Usages =====
-
+'''1)''' <br>
 Assumptions:
 *we are given an entity E with the properties A, B, C
 *we want the top X property-suggestions for the given set of properties
 *we only wish to suggest properties that correlate well(their rating has to pass a certain threshold T)
-([[Intelligent-Forms#2-suggesting-properties-for-an-item-based-on-its-preexisting-properties|see here]] for further information on this use case)
 
 In order to achieve all this we could use the following query:
 
@@ -95,13 +94,19 @@ HAVING sum(correlation) > T <br>
 ORDER BY cor DESC <br> 
 LIMIT X <br>
 
-A simple algorithm for finding classifying properties could make use of the query below ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]] for further information on the described use case):
+([[Intelligent-Forms#2-suggesting-properties-for-an-item-based-on-its-preexisting-properties|see here]] for further information on this use case)
+
+'''2)'''
+<br>
+A simple algorithm for finding classifying properties could make use of the query below:
 
 SELECT pid, count 
 FROM wbProperties
 WHERE type = "item"
 ORDER BY count
 LIMIT 5
+
+([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]] for further information on the described use case)
 
 ==== Suggester Engine ====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
