@@ -80,7 +80,7 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 ===== Example Usages =====
 '''1. Use Case:'''<br><br>
 Assumptions:
-*we are given an entity E with the properties A, B, C
+*we are given an entity E with the property List L
 *we want the top X property-suggestions for the given set of properties
 *we only wish to suggest properties that correlate well(their rating has to pass a certain threshold T)
 
@@ -88,7 +88,7 @@ In order to achieve all this we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
 FROM wbPropertyPairs <br> 
-WHERE pid1 = A OR pid1 = B OR pid1 = C <br>
+WHERE pid1 ∈ L
 GROUP BY pid2 <br> 
 HAVING sum(correlation) > T <br> 
 ORDER BY cor DESC <br> 
