@@ -77,6 +77,7 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 
 '''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
+====== Example Usages ======
 So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
