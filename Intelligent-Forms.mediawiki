@@ -80,13 +80,13 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 ===== Example Usages =====
 So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could use the following query:
 
-SELECT pid2, sum(correlation) AS cor <br>
-FROM wbPropertyPairs <br>
-WHERE pid1 = A OR pid1 = B OR pid1 = C <br>
-GROUP BY pid2 <br>
-HAVING sum(correlation) > T <br>
-ORDER BY cor DESC <br> 
-LIMIT X <br>
+''' SELECT pid2, sum(correlation) AS cor <br> '''
+''' FROM wbPropertyPairs <br> '''
+''' WHERE pid1 = A OR pid1 = B OR pid1 = C <br> '''
+''' GROUP BY pid2 <br> '''
+''' HAVING sum(correlation) > T <br> '''
+''' ORDER BY cor DESC <br> '''
+''' LIMIT X <br>'''
 
 A simple algorithm to find classifying properties could look as follows:
 
