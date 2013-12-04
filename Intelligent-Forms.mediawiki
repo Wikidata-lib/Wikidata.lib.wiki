@@ -69,6 +69,28 @@ For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-ge
 ===== Suggester Data =====
 '''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The goal is to structure and index the data in such a way that the suggester engine can generate suggestions instantly.
 
+For example the Data that is accessed by the SimplePHPSuggester is stored according to the following schema:
+
+'''wbsPropertyPairs(pid1 INT, pid2 INT, count INT, correlation FLOAT, primary key(pid1, pid2))'''
+
+* Explanation: One entry for each occuring binary combination of properties, count (how often does the combination occur), correlation(how like is it to find pid1 in combination with pid2)
+
+'''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
+
+So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could use the following query:
+
+'''SELECT pid2, sum(correlation) AS cor
+FROM wbPropertyPairs
+WHERE pid1 = A OR pid1 = B OR pid1 = C
+GROUP BY pid2
+HAVING sum(correlation) > T
+ORDER BY cor DESC
+LIMIT X'''
+
+A simple algorithm to find classifying properties could look as follows:
+
+TODO//
+
 ===== Suggester Engine =====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
 has information about how the data is structured, and how it should be interpreted. It's written
