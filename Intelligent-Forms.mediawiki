@@ -5,11 +5,11 @@ to fill and probable values.''
 
 ''For example: when an editor edits an item about a person that is still missing the date of birth, this should be suggested as a possible property. Or when the editor is entering the sex of the person, Wikidata should be smart and suggest the ones that are used most for these properties first. Think of it as something very similar to the famous  'people who bought x also bought y' systems." (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555 ''
 
-=== Assumptions/Reflections: ===
+== Assumptions/Reflections: ==
 
 There are two major use cases when it comes to suggesting properties:
 
-==== 1) Suggesting generally helpful properties for a newly created item====
+=== 1) Suggesting generally helpful properties for a newly created item ===
 
 Even though an official ontology for the items in wikidata does not exist, there are still "classifying" properties/classifiers (e.g ''InstanceOf'', ''SubclassOf'', ''memberOf'' etc.). The values of those properties are classes. 
 
@@ -23,7 +23,7 @@ Due to the fact that there are no predefined/fixed classifiers the first step is
 * Classifier by definition group together similiar objects. So in order to decide if a certain property is potentially used as a classifier it is a good idea to compare items that have the same value for this property and look for patterns like common properties or property values. </br>Comming from a different angle one could also use the fact that the sole information that an item has a certain classifier (not considering its value) is in most cases not very valuable for finding patterns/suggesting properties
 * Frequentliy used classifiers are more relevant for the described use case, because they are more likely to be an useful suggestion for a new item
 
-==== 2) Suggesting properties for an item based on its preexisting properties====
+=== 2) Suggesting properties for an item based on its preexisting properties ===
 {{Anchor|classifiers}}
 Two major steps are necessary in order to be able to do 2):
 
@@ -39,7 +39,7 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
-=== Architecture/Implementation ===
+== Architecture/Implementation ==
 
 [[media/pictures/ContextSuggester.png| architecture]]
 [[media/pictures/SuggesterMethods.png| architecture]]
@@ -47,26 +47,26 @@ Once classifiers as described in 1) are identified, classifier/value combination
 There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for an entity or a certain set of attributes plus values. 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
-==== Dataflow ====
+=== Dataflow ===
 
 It is essential to define on what data a suggester-engine is basing its suggestions and how it can access this data/how the data is generated - this can vary depending on the suggester that is used - for the SimplePHPSuggester we have the following approach in mind:
 
 '''|XML or JSON dump| -> (dump parser) -> |feature CSV| -> (data analyzer) -> |suggester data| -> (suggester engine)'''
 
-===== XML or JSON dump =====
+==== XML or JSON dump ====
 '''|XML or JSON dump|''' is a dump of the full entity data of all entities, provided as a compressed file. The XML also wraps JSON, but that "internal" JSON should be avoided as soon as "real" JSON dumps are available.
 
-===== Dump Parser =====
+==== Dump Parser ====
 '''(dump parser)''' is a script that reads the dump and extracts the information("features") needed by the data analyzer, and outputs them to a CSV file (which can then be loaded into MySQL, or processed with Hadoop, or whatever).
 
-===== Feature CSV =====
+==== Feature CSV ====
 '''|feature CSV|''' is a CSV file containing the features needed by the data analyzer. In the most basic form, the file consists of two columns: |subject| and |feature|. For suggesting properties based on existing properties, that would mean |itemid| |propertyid| (for suggesting products to customers, like on amazon, it would correspond to |customer| |product|).
 For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-generally-helpful-properties-for-a-newly-created-item|see here]]) or suggesting values it might also be useful to have additional columns for storing the value and type of a property. 
 
-===== Data Analyzer ===== 
+==== Data Analyzer ==== 
 '''(data analyzer)''' generates the information used by the suggester (the data could either be stored into files to be loaded into a database, or directly into the database). This includes finding correlations between features by counting co-occurences of properties and possibly property/value pairs as well as computing their usage frequencies. Filtering and perhaps clustering could also well be integral parts in this process.
 
-===== Suggester Data =====
+==== Suggester Data ====
 '''|suggester data|''' is the information used by the suggester engine. It resides in a database that can be accessed from the application servers. The goal is to structure and index the data in such a way that the suggester engine can generate suggestions instantly.
 
 For example the Data that is accessed by the SimplePHPSuggester is stored according to the following schema:
@@ -77,7 +77,7 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 
 '''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
-====== Example Usages ======
+===== Example Usages =====
 So if we are given an entity E with the properties A, B, C and we want the top X property-suggestions for the given set, while we only want properties to be suggested that are likely to fit in the set (their rating has to pass a certain threshold T), we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
@@ -92,18 +92,18 @@ A simple algorithm to find classifying properties could look as follows:
 
 TODO//
 
-===== Suggester Engine =====
+==== Suggester Engine ====
 '''(suggester engine)''' generates suggestions based on the provided data set. It
 has information about how the data is structured, and how it should be interpreted. It's written
 in PHP and is called directly from (or is part of) a MediaWiki extension. 
 
 === Detailed Ideas regarding Implementation:===
 
-==== Algorithms ====
+=== Algorithms ===
 *Nilesh's idea
 *Ziawasch Abedjan, Felix Naumann '' [http://link.springer.com/article/10.1007%2Fs13222-013-0126-x Improving RDF Data Through Association Rule Mining]''  
 
-=== Ideas for evaluating Suggestions ===
+== Ideas for evaluating Suggestions ==
 It is important to define a method for evaluating suggestions in oder to be able to evaluate and compare different suggester-engines. One promising approach is outlined below:
 
 First we need to randomly select a test set of entities. Then for every entity we divide the existing property information (snaks) into two parts. One part is taken as input for the suggester-engine that is being tested. The second part is matched against the output predictions/suggestions. When a suggestion can be matched, the prediction was obviously correct. If it has no match however, the case is more complicated, because it could of course still be a good/correct suggestion even though the proposed property does not already exist for the entity on hand (open world assumption). In those cases outside information could be taken into account and/or manual evalution could be done for a sample of those suggestion (unfortunately this would be more or less subjective). 
