@@ -71,11 +71,11 @@ For some use cases like finding classifiers ([[Intelligent-Forms#1-suggesting-ge
 
 For example the Data that is accessed by the SimplePHPSuggester is stored according to the following schema:
 
-'''wbsPropertyPairs(pid1 INT, pid2 INT, count INT, correlation FLOAT, primary key(pid1, pid2))'''
+'''wbs_PropertyPairs(pid1 INT, pid2 INT, count INT, correlation FLOAT, primary key(pid1, pid2))'''
 
 * Explanation: One entry for each occuring binary combination of properties, count (how often does the combination occur), correlation(how like is it to find pid1 in combination with pid2)
 
-'''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
+'''wbs_Properties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
 ===== Example Usages =====
 '''1. Use Case:'''<br><br>
@@ -87,7 +87,7 @@ Assumptions:
 In order to achieve all this we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
-FROM wbPropertyPairs <br> 
+FROM wbs_PropertyPairs <br> 
 WHERE pid1 ∈ L <br>
 GROUP BY pid2 <br> 
 HAVING sum(correlation) > T <br> 
@@ -100,7 +100,7 @@ LIMIT X <br>
 A simple algorithm for finding classifying properties could make use of the query below:
 
 SELECT pid, count <br>
-FROM wbProperties <br>
+FROM wbs_Properties <br>
 WHERE type = "item" <br>
 ORDER BY count <br>
 LIMIT 5 <br>
