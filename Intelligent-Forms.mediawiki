@@ -78,7 +78,8 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 '''wbsProperties(pid INT, count INT, type VARCHAR(20), primary key(pid))'''
 
 ===== Example Usages =====
-#Assumptions:
+'''1. Use Case:'''
+Assumptions:
 *we are given an entity E with the properties A, B, C
 *we want the top X property-suggestions for the given set of properties
 *we only wish to suggest properties that correlate well(their rating has to pass a certain threshold T)
@@ -95,7 +96,8 @@ LIMIT X <br>
 
 ([[Intelligent-Forms#2-suggesting-properties-for-an-item-based-on-its-preexisting-properties|see here]] for further information on this use case)
 
-#A simple algorithm for finding classifying properties could make use of the query below:
+'''2. Use Case:'''
+A simple algorithm for finding classifying properties could make use of the query below:
 
 SELECT pid, count 
 FROM wbProperties
