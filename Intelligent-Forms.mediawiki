@@ -88,7 +88,7 @@ In order to achieve all this we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
 FROM wbPropertyPairs <br> 
-WHERE pid1 ∈ L
+WHERE pid1 ∈ L <br>
 GROUP BY pid2 <br> 
 HAVING sum(correlation) > T <br> 
 ORDER BY cor DESC <br> 
