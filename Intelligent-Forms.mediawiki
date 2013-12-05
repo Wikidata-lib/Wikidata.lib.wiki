@@ -80,15 +80,15 @@ For example the Data that is accessed by the SimplePHPSuggester is stored accord
 ===== Example Usages =====
 '''1. Use Case:'''<br><br>
 Assumptions:
-*we are given an entity E with the property List L
+*we are given an entity E described by a list of Properties L
 *we want the top X property-suggestions for the given set of properties
-*we only wish to suggest properties that correlate well(their rating has to pass a certain threshold T)
+*we only wish to suggest properties that correlate well with the properties in L(their rating has to pass a certain threshold T) and that are not already contained in L of course
 
 In order to achieve all this we could use the following query:
 
 SELECT pid2, sum(correlation) AS cor <br>
 FROM wbs_PropertyPairs <br> 
-WHERE pid1 ∈ L <br>
+WHERE pid1 IN L AND pid2 NOT IN L <br>
 GROUP BY pid2 <br> 
 HAVING sum(correlation) > T <br> 
 ORDER BY cor DESC <br> 
