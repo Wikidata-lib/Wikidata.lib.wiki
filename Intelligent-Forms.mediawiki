@@ -39,6 +39,14 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
+== Other use cases ==
+
+=== Suggest *misfit* properties === 
+
+The approach for suggesting new properties could be slightly modified in order to analyze a given set of properties and find the ones that do not fit in with the rest. In terms of suggesting properties an approach for this task could look like the following:
+Given a set of Properties P and a property p element P, we generate suggestions for P-p and filter the result in order to get the correlation value for p. We do this for every Property in the set and finally filter out the ones with a correlation value that lies below a certain threshold.
+
+
 == Architecture/Implementation ==
 
 [[media/pictures/ContextSuggester.png| architecture]]
