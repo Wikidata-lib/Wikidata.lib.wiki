@@ -5,7 +5,7 @@ to fill and probable values.''
 
 ''For example: when an editor edits an item about a person that is still missing the date of birth, this should be suggested as a possible property. Or when the editor is entering the sex of the person, Wikidata should be smart and suggest the ones that are used most for these properties first. Think of it as something very similar to the famous  'people who bought x also bought y' systems." (Quim Gil) - https://bugzilla.wikimedia.org/show_bug.cgi?id=46555 ''
 
-== Ideas on primary Use Cases ==
+== Ideas on important Use Cases ==
 
 There are two major use cases when it comes to suggesting properties:
 
@@ -39,9 +39,9 @@ As the last step the highest ranking properties should be suggested as additiona
 
 Once classifiers as described in 1) are identified, classifier/value combinations can be integrated in the previously mentioned table, so that they - like properties - can be suggested and used to suggest properties or other classifier/value pairs respectively.
 
-== Other Use Cases ==
+=== Other promising Use Cases ===
 
-=== Suggest *misfit* properties === 
+==== Suggesting *misfit* properties ==== 
 
 The approach for suggesting new properties could be slightly modified in order to analyze a given set of properties and find the ones that do not fit in with the rest. In terms of suggesting properties an approach for this task could look like the following:
 Given a set of Properties P and a property p element P, we generate suggestions for P-p and filter the result in order to get the correlation value for p. We do this for every Property in the set and finally filter out the ones with a correlation value that lies below a certain threshold.
