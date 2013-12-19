@@ -7,7 +7,7 @@ to fill and probable values.''
 
 == Ideas regarding important Use Cases ==
 
-There are two major use cases when it comes to suggesting properties:
+There are two primary use cases when it comes to suggesting properties:
 
 === 1) Suggesting generally helpful properties for a newly created item ===
 
