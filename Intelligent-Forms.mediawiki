@@ -133,10 +133,9 @@ First we need to randomly select a test set of entities. Then for every entity w
 In addition user feedback could also be used systematically for evaluating as well as improving suggestions during later stages of the project.
 
 == UI Integration ==
-=== Implementation ===
 There are basically two ideas to integrate the suggester results with the "add statement" functionality. 
 The first one is to combine suggestions with former search results (currently beeing implemented). k suggestions are fetched when the input button is built. If they don't match recent user inputs, they get replaced by those properties, which are displayed at present. <br/>
 [https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration1.png]<br/>
 We could also try to rank all properties that match the input and display the top n of them:<br/>
 [https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration2.png]
-
+[[media/pictures/uiIntegration2.png | architecture]]
