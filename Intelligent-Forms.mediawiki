@@ -138,7 +138,8 @@ There are basically two ideas to integrate the suggester results with the "add s
 The first one is to combine suggestions with former search results (currently beeing implemented). k suggestions are fetched when the input button is built. If they don't match recent user inputs, they get replaced by those properties, which are displayed at present.
 
 
-[[media/pictures/uiIntegration1.png]]
+[[media/pictures/uiIntegration1.png | idee1]]
+[[media/pictures/SuggesterMethods.png | architecture]]
 
 
 We could also try to rank all properties that match the input and display the top n of them:
