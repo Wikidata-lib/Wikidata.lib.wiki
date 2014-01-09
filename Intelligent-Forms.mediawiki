@@ -141,6 +141,7 @@ We could also try to rank all properties that match the input and display the to
 [[media/pictures/uiIntegration2.png| idea 2]]
 
 
+[[media/pictures/SuggesterMethasdods.png| architecture]]
 
 
 
