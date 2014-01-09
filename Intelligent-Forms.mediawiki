@@ -135,7 +135,7 @@ In addition user feedback could also be used systematically for evaluating as we
 == UI Integration ==
 
 There are basically two ideas to integrate the suggester results with the "add statement" functionality. 
-The first one is to combine suggestions with former search results (currently beeing implemented). k suggestions are fetched when the input button is built. If they don't match recent user inputs, they get replaced by those properties, which are displayed at present. <br/>
+The first one is to combine suggestions with former search results (currently beeing implemented). While the input field is still empty, the best property suggestions are displayed based on existing attributes of the current item. When the user starts typing, the input is used to filter the suggested properties: Properties that do not match the current input are replaced by alternatives that do.<br/>
 [[https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration2.png]]<br/>
 We could also try to rank all properties that match the input and display the top n of them:<br/>
 [[https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration1.png]]
