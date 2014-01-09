@@ -141,4 +141,3 @@ We could also try to rank all properties that match the input and display the to
 [[media/pictures/uiIntegration2.PNG | idea2]]
 
 
-
