@@ -134,7 +134,7 @@ In addition user feedback could also be used systematically for evaluating as we
 
 == UI Integration ==
 
-[[media/pictures/uiIntegration2.png | architecture]]
+[[media/pictures/uiIntegration2.png]]
 
 There are basically two ideas to integrate the suggester results with the "add statement" functionality. 
 The first one is to combine suggestions with former search results (currently beeing implemented). k suggestions are fetched when the input button is built. If they don't match recent user inputs, they get replaced by those properties, which are displayed at present. <br/>
