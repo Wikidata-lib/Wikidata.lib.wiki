@@ -52,7 +52,7 @@ Given a set of Properties P and a property p element P, we generate suggestions 
 [[media/pictures/ContextSuggester.png | architecture]]
 [[media/pictures/SuggesterMethods.png | architecture]]
 
-There are any number of concrete Suggestors that implement the Suggestor Interface which provides a function to obtain fitting attributes plus values for an entity or a certain set of attributes plus values. 
+There are any number of concrete Suggesters that implement the Suggester Interface which provides a function to obtain fitting attributes for an entity or a certain set of attributes (optionally values can be suggested). 
 This interface may be used at different places. E.g. for adding attribute suggestions to the edit item page.
 
 === Dataflow ===
