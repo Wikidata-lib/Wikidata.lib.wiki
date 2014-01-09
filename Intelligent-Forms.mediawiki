@@ -140,4 +140,5 @@ The first one is to combine suggestions with former search results (currently be
 We could also try to rank all properties that match the input and display the top n of them:
 [[media/pictures/uiIntegration2.png | idea2]]
 
+![](https://github.com/Wikidata-lib/Wikidata.lib/blob/master/media/pictures/uiIntegration1.png)
 
