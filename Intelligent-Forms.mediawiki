@@ -133,10 +133,12 @@ First we need to randomly select a test set of entities. Then for every entity w
 In addition user feedback could also be used systematically for evaluating as well as improving suggestions during later stages of the project.
 
 == UI Integration ==
+While the input field is still empty, the best property suggestions are displayed based on existing attributes of the current item. When the user starts typing, the input is used to filter the suggested properties: Properties that do not match the current input are replaced by traditional search results.
+Another approach (which we are not working on currently) is to rank all properties that match the input and display the top n of them.
 
 There are basically two ideas to integrate the suggester results with the "add statement" functionality. 
-The first one is to combine suggestions with former search results (currently beeing implemented). While the input field is still empty, the best property suggestions are displayed based on existing attributes of the current item. When the user starts typing, the input is used to filter the suggested properties: Properties that do not match the current input are replaced by alternatives that do.<br/>
+The first one is to combine suggestions with former search results on client side. <br/>
 [[https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration2.png]]<br/>
-We could also try to rank all properties that match the input and display the top n of them:<br/>
+The first one is to combine suggestions with former search results on server side. <br/>
 [[https://raw.github.com/Wikidata-lib/Wikidata.lib/master/media/pictures/uiIntegration1.png]]
 
