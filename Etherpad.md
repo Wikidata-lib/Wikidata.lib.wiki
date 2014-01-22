@@ -1,3 +1,4 @@
+<pre>
 ===Jan 16th===
 
     PropertySuggester
@@ -173,3 +174,4 @@ Erwartung: mehr informationen bei Benachrichtigung über Änderung von Ressource
 
     Next telco 09.01.2014
 
+</pre>
