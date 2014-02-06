@@ -28,7 +28,6 @@ bitte ggf. ergänzen
 
 * Nie Query verwenden
   * stattdessen $dbrselect(<tabelle>, <felder>, <conditions>
-  * 
 * Validation so früh wie möglich, escaping so spät wie möglich
 
 * bei Methodennamen "suggest..." statt "suggestions..."
@@ -48,7 +47,6 @@ bitte ggf. ergänzen
   * Wenn alle tests durchlaufen/nicht durchlaufen: der Test wird in Github markiert
 
 * Scruntinizer
-  * 
 * Javascript unit tests "qunit"-Tests: localhost/.../Special:JavaScriptTest/qunit
 
 ## Abgeleitete Aufgabenbereiche
