@@ -32,6 +32,6 @@ Blind Relevance Feedback? (Pseudo Relevance Feedback)
 - put suggestion in class which has the highest probability
 - D is relevant if: P(R|S)> P(NR|D) Bayes Decision Rule (conditional probability)
 - how to calculate P(S|R)?
-Bayes Rule:
+- Bayes Rule:
 P(R|S) = P(S|R) P(R) / P(S)
 
