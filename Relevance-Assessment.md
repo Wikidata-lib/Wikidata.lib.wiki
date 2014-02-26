@@ -35,3 +35,4 @@ Blind Relevance Feedback? (Pseudo Relevance Feedback)
 - Bayes Rule:
 P(R|S) = P(S|R) P(R) / P(S)
 
+naive: just evaluationg binary relevance of suggestions for a given entity
