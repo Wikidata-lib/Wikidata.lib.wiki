@@ -14,7 +14,7 @@ or graded relevance
 
 ### Relevance Feedback
 
-- For a given entity the ENtitySuggestor shows suggestions
+- For a given entity the EntitySuggestor shows suggestions
 - the user evaluates the given output into relevant or not-relevant
 - use of probailistic model or vector space model?
 step 2:
@@ -30,7 +30,7 @@ Blind Relevance Feedback? (Pseudo Relevance Feedback)
 - assumption relevance is binary
 - classify suggestion S as relevant(R) or non-relevant (NR)
 - put suggestion in class which has the highest probability
-- D is relevant if: P(R|S)> P(NR|S) Bayes Decision Rule (conditional probability)
+- S is relevant if: P(R|S)> P(NR|S) Bayes Decision Rule (conditional probability)
 - how to calculate P(S|R)?
 - Bayes Rule:
 P(R|S) = P(S|R) P(R) / P(S)
