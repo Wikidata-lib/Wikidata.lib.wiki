@@ -10,6 +10,7 @@ relevance judgements
 relevance feedback 
 query transformation 
 -binary  relevance: relevant or not-relevant? Bayes Decision
+or graded relevance
 
 Relevance Feedback
 
